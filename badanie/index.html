@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Badanie: 120 śląskich stron firmowych — tylko 10 gotowych na AI</title>
+<meta name="description" content="Zbadano 120 stron firmowych ze Śląska w 17 branżach. 23% blokuje roboty AI na poziomie serwera, 42% nie opisuje się jako firma, 78% nie ma żadnej ceny. W pełni gotowych: 10 na 120. Pełna metodologia i wyniki po branżach.">
+<link rel="canonical" href="https://visibleinai.pl/badanie/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="120 śląskich stron w oczach AI — gotowych jest 10">
+<meta property="og:description" content="Wyniki własnego badania: dostęp robotów, dane strukturalne, ceny. 17 branż, pomiar potrójny.">
+<meta property="og:url" content="https://visibleinai.pl/badanie/">
+<meta property="og:locale" content="pl_PL">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232438C8'/%3E%3Ctext x='32' y='45' font-family='system-ui,sans-serif' font-weight='800' font-size='36' fill='white' text-anchor='middle'%3EV%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="/assets/style.css?v=9">
+<script>
+(function(){try{var t=localStorage.getItem("theme");
+if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();
+function toggleTheme(){var r=document.documentElement,c=r.getAttribute("data-theme");
+if(!c)c=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";
+var n=c==="dark"?"light":"dark";r.setAttribute("data-theme",n);
+try{localStorage.setItem("theme",n);}catch(e){}}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Report",
+  "@id": "https://visibleinai.pl/badanie/#raport",
+  "name": "Gotowość śląskich stron firmowych na odczyt przez AI",
+  "author": { "@id": "https://visibleinai.pl/#pavel" },
+  "publisher": { "@id": "https://visibleinai.pl/#firma" },
+  "inLanguage": "pl",
+  "datePublished": "2026-08-19",
+  "about": "Pomiar dostępu robotów AI, danych strukturalnych i obecności cen na 120 stronach firmowych z województwa śląskiego w 17 branżach.",
+  "description": "23% badanych stron odrzuca roboty AI na poziomie serwera, 42% nie opisuje się jako firma w danych strukturalnych, 78% nie zawiera żadnej ceny na stronie głównej. W pełni gotowych na odczyt przez asystentów AI jest 10 stron na 120."
+}
+</script>
+<style>
+  .big-num { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; box-shadow: var(--shadow); }
+  .big-cell { background: var(--surface); padding: 1.4rem 1.2rem; display: flex; flex-direction: column; gap: .35rem; }
+  .big-cell .n { font-size: 2.4rem; font-weight: 800; letter-spacing: -.04em; line-height: 1; font-variant-numeric: tabular-nums; }
+  .big-cell .n.bad { color: var(--bad); }
+  .big-cell .n.ok { color: var(--ok); }
+  .big-cell .t { font-size: .88rem; color: var(--muted); line-height: 1.45; }
+  .bar { height: 8px; border-radius: 999px; background: var(--surface-2); overflow: hidden; min-width: 5rem; }
+  .bar i { display: block; height: 100%; background: var(--accent); border-radius: 999px; }
+  td .barwrap { display: flex; align-items: center; gap: .6rem; }
+  td .pct { font-family: var(--mono); font-size: .85rem; font-variant-numeric: tabular-nums; min-width: 3rem; }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-in">
+    <a class="brand" href="/">visible<em>in</em>ai</a>
+    <div class="nav-links">
+      <a href="/dlaczego/">Dlaczego AI Cię nie widzi</a>
+      <a href="/cennik/">Cennik</a>
+      <a href="/faq/">FAQ</a>
+      <a href="/#konsultacja">Kontakt</a>
+      <button class="theme-btn" type="button" onclick="toggleTheme()" aria-label="Przełącz motyw jasny i ciemny" title="Motyw jasny / ciemny">
+        <span class="th-moon" aria-hidden="true">☾</span><span class="th-sun" aria-hidden="true">☀</span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <header class="hero">
+    <div class="eyebrow">Badanie własne &middot; sierpień 2026</div>
+    <h1>120 śląskich stron w oczach AI. Gotowych jest dziesięć.</h1>
+    <p class="lede narrow">
+      Badaniem objęto strony firmowe z siedemnastu branż w regionie: czy roboty
+      asystentów AI mają do nich dostęp, czy znajdują na nich firmę i czy
+      jest tam cokolwiek do zacytowania.
+    </p>
+  </header>
+
+  <section>
+    <div class="stack-lg">
+      <div class="stack narrow">
+        <div class="eyebrow">Wyniki ogólne</div>
+        <h2>Co pokazał pomiar</h2>
+      </div>
+
+      <div class="big-num">
+        <div class="big-cell">
+          <div class="n bad">23%</div>
+          <div class="t">odrzuca roboty AI na poziomie serwera, wydając stronę przeglądarce</div>
+        </div>
+        <div class="big-cell">
+          <div class="n bad">42%</div>
+          <div class="t">nie opisuje się jako firma w danych strukturalnych</div>
+        </div>
+        <div class="big-cell">
+          <div class="n bad">78%</div>
+          <div class="t">nie ma żadnej ceny na stronie głównej</div>
+        </div>
+        <div class="big-cell">
+          <div class="n ok">10<span style="font-size:1.1rem;color:var(--muted);font-weight:500"> / 120</span></div>
+          <div class="t">w pełni gotowych na odczyt przez asystentów AI</div>
+        </div>
+      </div>
+
+      <p class="narrow">
+        Osiem procent. Reszta ma co najmniej jedną lukę, przez którą asystent
+        albo nie przeczyta strony, albo jej nie zrozumie, albo nie znajdzie
+        na niej nic konkretnego do zacytowania.
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <div class="stack-lg">
+      <div class="stack narrow">
+        <div class="eyebrow">Po branżach</div>
+        <h2>Każda branża ma inną lukę</h2>
+        <p class="dim">
+          To najważniejszy wynik całego badania. Nie ma jednej uniwersalnej
+          usterki — jest kilka różnych, a każda branża choruje na swoją.
+        </p>
+      </div>
+
+      <div class="tbl">
+        <table>
+          <thead>
+            <tr>
+              <th>Branża</th>
+              <th>Blokuje roboty AI</th>
+              <th>Bez cen</th>
+              <th>Główny problem</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>Fotowoltaika</b></td>
+              <td><div class="barwrap"><span class="pct">43%</span><span class="bar"><i style="width:43%"></i></span></div></td>
+              <td>57%</td>
+              <td>techniczny — najwięcej blokad w całym badaniu</td>
+            </tr>
+            <tr>
+              <td><b>Stomatologia</b></td>
+              <td><div class="barwrap"><span class="pct">40%</span><span class="bar"><i style="width:40%"></i></span></div></td>
+              <td>88%</td>
+              <td>techniczny — blokady plus brak cen zabiegów</td>
+            </tr>
+            <tr>
+              <td><b>Optyka</b></td>
+              <td><div class="barwrap"><span class="pct">40%</span><span class="bar"><i style="width:40%"></i></span></div></td>
+              <td>—</td>
+              <td>techniczny</td>
+            </tr>
+            <tr>
+              <td><b>Medycyna estetyczna, kosmetologia</b></td>
+              <td><div class="barwrap"><span class="pct">38%</span><span class="bar"><i style="width:38%"></i></span></div></td>
+              <td>67%</td>
+              <td>techniczny — zapory blokują wszystko, co nie jest przeglądarką</td>
+            </tr>
+            <tr>
+              <td><b>Kancelarie prawne</b></td>
+              <td><div class="barwrap"><span class="pct">11%</span><span class="bar"><i style="width:11%"></i></span></div></td>
+              <td><b>100%</b></td>
+              <td>treściowy — technicznie otwarte, ale nierozróżnialne dla AI</td>
+            </tr>
+            <tr>
+              <td><b>Weterynaria</b></td>
+              <td><div class="barwrap"><span class="pct">0%</span><span class="bar"><i style="width:2%"></i></span></div></td>
+              <td>88%</td>
+              <td>„otwarci, ale niemi” — wszystko działa, tylko nie ma co czytać</td>
+            </tr>
+            <tr>
+              <td><b>Gastronomia</b></td>
+              <td><div class="barwrap"><span class="pct">niski</span><span class="bar"><i style="width:8%"></i></span></div></td>
+              <td>niski</td>
+              <td>88% sushi-barów nie jest opisanych jako lokal z adresem</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="card">
+          <span class="tag">Sektor medyczny</span>
+          <h3>Luka techniczna</h3>
+          <p class="dim small">
+            Stomatologia, optyka, medycyna estetyczna, fotowoltaika — od 38 do 43 procent
+            blokuje roboty na poziomie serwera. Tu dowód buduje się w dziesięć sekund
+            w terminalu, a naprawa to zwykle godzina pracy z hostingiem.
+          </p>
+        </div>
+        <div class="card">
+          <span class="tag">Kancelarie</span>
+          <h3>Luka treściowa</h3>
+          <p class="dim small">
+            Blokuje tylko jedna na dziewięć — technicznie wszystko otwarte.
+            Ale <b>żadna nie podaje cen</b>, a dwie trzecie nie mają czytelnej
+            ścieżki kontaktu. Gdy klient pyta „ile kosztuje rozwód”, odpowiedzieć
+            nie ma z czego — i system wymieni tego, kto podał jakikolwiek widełek.
+          </p>
+        </div>
+        <div class="card">
+          <span class="tag">Weterynaria</span>
+          <h3>Otwarci, ale niemi</h3>
+          <p class="dim small">
+            Żadna lecznica nie blokuje robotów, prawie wszystkie są poprawnie
+            opisane jako firma — i 88% nie ma ani jednej ceny. Tu nie trzeba
+            niczego naprawiać, trzeba dopisać. Najłatwiejsza rozmowa z możliwych.
+          </p>
+        </div>
+        <div class="card">
+          <span class="tag">Usługi lokalne</span>
+          <h3>Bez własnej strony</h3>
+          <p class="dim small">
+            Barberzy i część salonów kosmetycznych nie mają stron w ogóle —
+            istnieją wyłącznie jako wpis w systemie rezerwacji. Dla asystenta
+            taka firma nie ma własnego głosu: opowiada o niej katalog,
+            tymi samymi słowami co o dwustu konkurentach obok.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="stack-lg">
+      <div class="stack narrow">
+        <div class="eyebrow">Ustalenie, które psuje wygodną opowieść</div>
+        <h2>Otwarcie strony nie wystarczy</h2>
+      </div>
+      <div class="stack narrow">
+        <p>
+          Najciekawszy wynik jest niewygodny dla samej oferty.
+          Jeden z gabinetów wydaje robotowi <b>jedenaście znaków tekstu</b> —
+          praktycznie pustą stronę — a mimo to asystenci go polecają.
+          Opis biorą z portali branżowych i rankingów.
+        </p>
+        <p>
+          Jednocześnie osiem stron technicznie bez zarzutu — otwarte,
+          poprawnie opisane — <b>nie zostało wymienionych ani razu</b>
+          w sześciu sprawdzonych zapytaniach.
+        </p>
+        <p class="dim">
+          Wniosek: przy pytaniu ogólnym („znajdź firmę w Katowicach”) asystent
+          korzysta z bazy miejsc Google, a strona internetowa nie bierze udziału.
+          Strona zaczyna decydować przy pytaniu konkretnym — o cenę, termin,
+          warunki. I właśnie tam zamknięta witryna kosztuje realne pieniądze.
+          <a href="/dlaczego/">Rozwinięcie tego mechanizmu →</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="stack-lg">
+      <div class="stack narrow">
+        <div class="eyebrow">Metodologia</div>
+        <h2>Jak to zostało zmierzone</h2>
+      </div>
+      <ul class="checks narrow">
+        <li><b>124 adresy zebrane, 120 odpowiedziało.</b> Cztery strony nie odpowiedziały w ogóle — to nie jest „brak gotowości na AI”, to awaria trwająca w momencie pomiaru.</li>
+        <li><b>Każdy pomiar dostępu trzykrotnie</b>, w schemacie przeglądarka&nbsp;→&nbsp;robot&nbsp;→&nbsp;przeglądarka, z przerwami. Kod 429 bywa chwilowy; blokady potwierdzonej raz nie liczę.</li>
+        <li><b>Dwa różne roboty</b> — GPTBot (OpenAI) i PerplexityBot — oraz zwykła przeglądarka, ten sam adres, ta sama minuta.</li>
+        <li><b>Sześć zapytań po polsku</b> zadanych w asystentach, w nowych rozmowach, bez wcześniejszego kontekstu. Notowane było to, kogo wymieniono w treści odpowiedzi, a nie kto trafił do listy odnośników.</li>
+        <li><b>Nazwy firm nie są publikowane.</b> Nikt z badanych o audyt nie prosił. Ta sama dyskrecja obejmuje każdego klienta.</li>
+      </ul>
+
+    </div>
+  </section>
+
+  <section>
+    <div class="cta">
+      <div class="eyebrow">Sprawdź siebie</div>
+      <h2>Państwa strona jest w tych 8% czy w pozostałych 92%?</h2>
+      <p class="narrow">
+        Bezpłatny test sprawdza to samo, co badanie: dostęp robotów, treść
+        widoczną w kodzie, dane firmy i obecność cen. Wynik w kilkanaście sekund,
+        bez rejestracji.
+      </p>
+      <div style="display:flex;gap:.75rem;flex-wrap:wrap">
+        <a class="btn" href="/test/">Sprawdź swoją stronę →</a>
+        <a class="btn btn-ghost" href="/#konsultacja" data-modal="pomiar">Zamów pełny pomiar</a>
+      </div>
+      <p class="small dim">
+        Wynik zbiorczy dla Państwa strony przesyłam bezpłatnie. Raport szczegółowy —
+        wszystkie podstrony, potrójna weryfikacja i pytania Państwa klientów zadane
+        w trzech asystentach — <a href="/cennik/">500 zł</a>.
+        Jeśli wyjdzie czysto, faktura nie jest wystawiana.
+      </p>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <div class="wrap">
+
+    <div class="foot-top">
+      <div class="foot-block">
+        <div class="foot-eyebrow">Zasięg działania</div>
+        <div class="foot-name">Katowice &middot; Śląsk</div>
+        <div class="foot-line">Cała Polska — obsługa zdalna, rozmowa przez telefon albo wideo.</div>
+        <span class="foot-tag">Odpowiedź w jeden dzień roboczy</span>
+      </div>
+
+      <div class="foot-block">
+        <div class="foot-eyebrow">Czym się zajmuję</div>
+        <div class="foot-line">Pomiar widoczności strony w ChatGPT, Perplexity i Gemini</div>
+        <div class="foot-line">Naprawa tego, co blokuje roboty AI</div>
+        <div class="foot-line">Budowa stron gotowych pod odczyt przez AI</div>
+        <div class="foot-line">Comiesięczna kontrola i raport</div>
+      </div>
+
+      <div class="foot-block">
+        <div class="foot-eyebrow">Zasady</div>
+        <div class="foot-line">Wynik zbiorczy bezpłatnie. Raport szczegółowy 500 zł — wyjdzie czysto, bez faktury.</div>
+        <div class="foot-line">Wycena naprawy przed pracami, nie w trakcie.</div>
+        <div class="foot-line">Bez obietnic miejsca w odpowiedziach AI.</div>
+        <div class="foot-line">Nazwy firm z pomiarów nie są publikowane.</div>
+      </div>
+    </div>
+
+    <div class="foot-mid">
+      <a class="foot-logo" href="/">visible<em>in</em>ai</a>
+
+      <nav class="foot-nav">
+        <a href="/">Strona główna</a>
+        <a href="/test/">Bezpłatny test</a>
+        <a href="/dlaczego/">Dlaczego AI Cię nie widzi</a>
+        <a href="/badanie/">Badanie 120 stron</a>
+        <a href="/strony/">Strony www</a>
+        <a href="/cennik/">Cennik</a>
+        <a href="/faq/">FAQ</a>
+        <a href="/#konsultacja">Kontakt</a>
+      </nav>
+
+      <div class="foot-social">
+        <a href="mailto:kontakt@visibleinai.pl" aria-label="E-mail" title="E-mail">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4.24-8 4.99-8-4.99V6l8 5 8-5v2.24z"/></svg>
+        </a>
+        </div>
+    </div>
+
+    <div class="foot-bottom">
+      <div class="foot-contacts">
+        <a href="/#konsultacja" data-modal="inne">Formularz kontaktowy</a>
+        <span class="sep">&middot;</span>
+        <a href="mailto:kontakt@visibleinai.pl">kontakt@visibleinai.pl</a>
+      </div>
+      <p>&copy; 2026 Visible in AI &middot; Katowice</p>
+      <p>Metoda i pomiary są jawne celowo — każde zdanie na tej stronie można sprawdzić samodzielnie.</p>
+    </div>
+
+  </div>
+</footer>
+
+<script src="/assets/modal.js?v=3" defer></script>
+</body>
+</html>

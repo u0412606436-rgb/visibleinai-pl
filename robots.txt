@@ -1,0 +1,9 @@
+# Visible in AI — visibleinai.pl
+# Wszystkie roboty mile widziane, także roboty asystentów AI.
+# Ta strona istnieje po to, żeby ją czytano — trudno sprzedawać
+# czytelność dla AI ze strony, która sama by ją blokowała.
+
+User-agent: *
+Allow: /
+
+Sitemap: https://visibleinai.pl/sitemap.xml

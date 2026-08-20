@@ -1,0 +1,32 @@
+# visibleinai.pl — konfiguracja serwera
+# Uwaga: przekierowanie na HTTPS dodajemy dopiero po wydaniu certyfikatu.
+
+# --- Kompresja ---
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/css text/xml
+  AddOutputFilterByType DEFLATE application/javascript application/json
+  AddOutputFilterByType DEFLATE image/svg+xml
+</IfModule>
+
+# --- Cache przeglądarki ---
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/html "access plus 1 hour"
+  ExpiresByType text/css "access plus 1 month"
+  ExpiresByType application/javascript "access plus 1 month"
+  ExpiresByType image/svg+xml "access plus 1 month"
+</IfModule>
+
+# --- Nagłówki bezpieczeństwa ---
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+  Header set X-Frame-Options "SAMEORIGIN"
+</IfModule>
+
+# --- Kodowanie: polskie znaki w plikach tekstowych ---
+AddDefaultCharset UTF-8
+AddCharset UTF-8 .txt
+
+# --- Strona główna ---
+DirectoryIndex index.html index.php

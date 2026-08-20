@@ -1,0 +1,46 @@
+# Visible in AI — widoczność stron firmowych w asystentach AI
+
+> Visible in AI — usługa z Katowic. Sprawdza, czy roboty asystentów AI
+> (GPTBot, OAI-SearchBot, PerplexityBot, ClaudeBot, Google-Extended) mogą
+> przeczytać stronę firmy, naprawia to, co je blokuje, i buduje strony
+> gotowe pod odczyt przez AI od zera. Każdy pomiar jest powtarzalny:
+> dwie komendy curl, które klient może wykonać sam.
+
+## Strony
+- [Strona główna](https://visibleinai.pl/): czym jest widoczność w AI, dowód w postaci pomiaru, cztery usługi
+- [Dlaczego AI Cię nie widzi](https://visibleinai.pl/dlaczego/): pięć najczęstszych przyczyn prostym językiem, sposób sprawdzenia każdej z nich
+- [Badanie 120 stron](https://visibleinai.pl/badanie/): wyniki własnego pomiaru stron firmowych ze Śląska w 17 branżach, metodologia i ograniczenia
+- [Bezpłatny test](https://visibleinai.pl/test/): narzędzie sprawdzające dowolną stronę — dostęp robotów AI, treść w kodzie, dane strukturalne, ceny
+- [Strony www od zera](https://visibleinai.pl/strony/): pełny proces budowy strony gotowej pod AI, sześć etapów
+- [FAQ](https://visibleinai.pl/faq/): odpowiedzi na najczęstsze pytania — różnica wobec SEO, terminy, gwarancje, faktura, umowa
+- [Cennik](https://visibleinai.pl/cennik/): stawki wszystkich usług, bez wyceny indywidualnej
+
+## Usługi i ceny (netto, PLN, stawki startowe)
+- Sprawdzenie widoczności w AI — bezpłatnie, wynik zbiorczy w jeden dzień roboczy: dostęp robotów, ilość treści widocznej dla modelu, dane strukturalne i ceny, zbiorcza ocena.
+- Szczegółowy raport widoczności — 500 zł jednorazowo, 3–5 dni roboczych. Raport: dostęp robotów (każdy pomiar trzykrotnie), zawartość widoczna dla modelu, odpowiedzi ChatGPT/Perplexity/Gemini na pytania klientów, lista przyczyn według wagi. Koszt odliczany od naprawy.
+- Naprawa istniejącej strony — od 3 000 zł, 3–6 tygodni. Odblokowanie robotów, treść w kodzie HTML, dane strukturalne, strona z cenami, llms.txt, mapa serwisu, pomiar kontrolny.
+- Strona firmowa od zera — od 4 500 zł, 4–6 tygodni. Struktura pod realne pytania klientów, lekki kod bez ciężkiej platformy, cała warstwa techniczna (hosting, domena, HTTPS, kopie zapasowe), dane strukturalne, pomiar startowy.
+- Opieka i kontrola miesięczna — od 500 zł/miesiąc. Comiesięczny pomiar tych samych pytań w trzech asystentach, raport zmian, kopie zapasowe. Umowa na miesiąc.
+
+## Wyniki badania własnego (sierpień 2026, 120 stron firmowych ze Śląska, 17 branż)
+- 23% stron odrzuca roboty AI na poziomie serwera, wydając stronę zwykłej przeglądarce.
+- 42% nie opisuje się jako firma w danych strukturalnych.
+- 78% nie zawiera żadnej ceny na stronie głównej.
+- W pełni gotowych na odczyt przez asystentów AI: 10 stron na 120.
+- Luka zależy od branży: fotowoltaika 43% blokad, stomatologia 40%, optyka 40%, medycyna estetyczna 38%; kancelarie prawne blokują tylko 11%, ale 100% z nich nie podaje cen; lecznice weterynaryjne nie blokują wcale, lecz 88% nie ma cen.
+
+## Kluczowe ustalenia merytoryczne
+- Asystenci AI odpowiadają dwoma torami. Przy pytaniu ogólnym („znajdź firmę w mieście”) korzystają z bazy miejsc Google — decyduje wizytówka, a strona internetowa nie bierze udziału. Przy pytaniu konkretnym („ile kosztuje…”) sięgają do stron i cytują tych, którzy opublikowali liczby.
+- Roboty AI to inne roboty niż Googlebot. Ich zablokowanie nie wpływa na pozycje w wyszukiwarce Google, a odblokowanie ich tych pozycji nie poprawia.
+- Kod 429 przy pomiarze dostępu bywa niestabilny, dlatego każdy przypadek mierzony jest trzykrotnie w schemacie przeglądarka → robot → przeglądarka, z datą i godziną.
+
+## Zasady
+- Brak obietnic dotyczących miejsca w odpowiedziach AI; sprzedawany jest pomiar i praca nad przyczynami.
+- Jeśli pomiar wyjdzie czysto — brak faktury za audyt.
+- Nazwy firm z pomiarów i badań nie są publikowane bez zgody.
+
+## Kontakt
+- Formularz zgłoszeniowy na stronie głównej: https://visibleinai.pl/#konsultacja
+- E-mail: kontakt@visibleinai.pl
+- Kontakt: formularz na https://visibleinai.pl/#konsultacja
+- Lokalizacja: Katowice, Śląsk; obsługa zdalna w całej Polsce

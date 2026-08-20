@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Visible in AI — czy ChatGPT widzi Twoją stronę? | Katowice</title>
+<meta name="description" content="Pomiar tego, czy ChatGPT, Perplexity i Gemini mogą przeczytać stronę firmy, naprawa tego, co je blokuje, oraz budowa stron gotowych pod AI od zera. Katowice, cała Polska.">
+<link rel="canonical" href="https://visibleinai.pl/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Visible in AI — czy ChatGPT widzi Twoją stronę?">
+<meta property="og:description" content="Pomiar, naprawa i budowa stron widocznych dla asystentów AI. Pomiar powtórzysz sam w 30 sekund.">
+<meta property="og:url" content="https://visibleinai.pl/">
+<meta property="og:locale" content="pl_PL">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232438C8'/%3E%3Ctext x='32' y='45' font-family='system-ui,sans-serif' font-weight='800' font-size='36' fill='white' text-anchor='middle'%3EV%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="/assets/style.css?v=9">
+<style>
+  .form-row { display: flex; gap: .75rem; flex-wrap: wrap; }
+  .form-row input[type="text"] {
+    flex: 1 1 20rem;
+    font-family: var(--mono);
+    font-size: 1rem;
+    padding: .85rem 1.1rem;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: var(--shadow);
+  }
+  .form-row input:focus { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .form-row button { border: none; cursor: pointer; font-family: var(--sans); font-size: 1rem; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://visibleinai.pl/#pavel",
+      "jobTitle": "Inżynier AI",
+      "email": "mailto:kontakt@visibleinai.pl",
+      "address": { "@type": "PostalAddress", "addressLocality": "Katowice", "addressCountry": "PL" },
+      "knowsLanguage": ["pl", "uk", "en"]
+    },
+    {
+      "@type": "ProfessionalService",
+      "@id": "https://visibleinai.pl/#firma",
+      "name": "Visible in AI",
+      "url": "https://visibleinai.pl/",
+      "founder": { "@id": "https://visibleinai.pl/#pavel" },
+      "areaServed": { "@type": "Country", "name": "Polska" },
+      "description": "Pomiar i naprawa widoczności stron firmowych w asystentach AI oraz budowa stron gotowych pod odczyt przez ChatGPT, Perplexity i Gemini.",
+      "priceRange": "500–15000 PLN",
+      "email": "kontakt@visibleinai.pl",
+      "address": { "@type": "PostalAddress", "addressLocality": "Katowice", "addressCountry": "PL" },
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Usługi",
+        "itemListElement": [
+          { "@type": "Offer", "name": "Sprawdzenie widoczności w AI — wynik zbiorczy", "priceCurrency": "PLN", "price": "0" },
+          { "@type": "Offer", "name": "Szczegółowy raport widoczności w AI", "priceCurrency": "PLN", "price": "500" },
+          { "@type": "Offer", "name": "Naprawa istniejącej strony", "priceCurrency": "PLN", "priceSpecification": { "@type": "PriceSpecification", "minPrice": "3000", "priceCurrency": "PLN" } },
+          { "@type": "Offer", "name": "Strona od zera gotowa pod AI", "priceCurrency": "PLN", "priceSpecification": { "@type": "PriceSpecification", "minPrice": "4500", "priceCurrency": "PLN" } },
+          { "@type": "Offer", "name": "Opieka i kontrola miesięczna", "priceCurrency": "PLN", "priceSpecification": { "@type": "UnitPriceSpecification", "minPrice": "500", "priceCurrency": "PLN", "unitText": "miesiąc" } }
+        ]
+      }
+    }
+  ]
+}
+</script>
+<script>
+(function(){try{var t=localStorage.getItem("theme");
+if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();
+function toggleTheme(){var r=document.documentElement,c=r.getAttribute("data-theme");
+if(!c)c=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";
+var n=c==="dark"?"light":"dark";r.setAttribute("data-theme",n);
+try{localStorage.setItem("theme",n);}catch(e){}}
+</script>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-in">
+    <a class="brand" href="/">visible<em>in</em>ai</a>
+    <div class="nav-links">
+      <a href="/dlaczego/">Dlaczego AI Cię nie widzi</a>
+      <a href="/cennik/">Cennik</a>
+      <a href="/faq/">FAQ</a>
+      <a href="/#konsultacja">Kontakt</a>
+      <button class="theme-btn" type="button" onclick="toggleTheme()" aria-label="Przełącz motyw jasny i ciemny" title="Motyw jasny / ciemny">
+        <span class="th-moon" aria-hidden="true">☾</span><span class="th-sun" aria-hidden="true">☀</span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <header class="hero">
+    <div class="eyebrow">Widoczność w asystentach AI &middot; Katowice</div>
+    <h1>Czy ChatGPT widzi Twoją stronę?</h1>
+    <p class="lede narrow">
+      Proszę wpisać adres swojej strony. Zostanie odpytana dwa razy — raz jako
+      przeglądarka, raz jako robot OpenAI — i widać będzie, czym te odpowiedzi
+      się różnią. Wynik w kilkanaście sekund.
+    </p>
+
+    <form method="post" action="/test/" class="form-row">
+      <input type="text" name="url" inputmode="url" autocomplete="url"
+             placeholder="twojafirma.pl" aria-label="Adres Twojej strony" required>
+      <button class="btn" type="submit">Sprawdź stronę</button>
+    </form>
+    <p class="small dim" style="margin-top:-.5rem">
+      Bezpłatnie, bez rejestracji, wynik w kilkanaście sekund. Sprawdzany jest dostęp
+      robotów AI, treść widoczną w kodzie, dane o firmie i obecność cen.
+    </p>
+  </header>
+
+  <section id="konsultacja">
+    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(19rem,1fr));gap:2rem;align-items:start">
+
+      <div class="stack">
+        <div class="eyebrow">Albo od razu porozmawiajmy</div>
+        <h2>Piętnaście minut, bez zobowiązań</h2>
+        <p class="dim">
+          Nie trzeba czekać na wynik testu. Proszę zostawić numer — kontakt zwrotny
+          i pokaz na żywo tego, co widzi robot na Państwa stronie.
+        </p>
+        <ul class="checks small">
+          <li>Sprawdzenie odbywa się przy Państwu, na Państwa adresie — nie na przykładach</li>
+          <li>Jeśli problemu nie ma, pada to wprost — bez wracania z ofertą</li>
+          <li>Wycena tylko wtedy, gdy jest co naprawiać</li>
+        </ul>
+        <p class="small dim" style="margin-top:.5rem">
+          Wolą Państwo napisać? <a href="mailto:kontakt@visibleinai.pl">kontakt@visibleinai.pl</a>
+        </p>
+      </div>
+
+      <form class="form-card" id="leadForm" novalidate>
+        <div class="eyebrow">Bezpłatna konsultacja</div>
+        <div>
+          <h3 style="font-size:1.5rem">Zostawcie kontakt</h3>
+          <p class="intro" style="margin-top:.5rem">Odpowiedź w ciągu jednego dnia roboczego.</p>
+        </div>
+
+        <div class="honey" aria-hidden="true">
+          <label>Nie wypełniaj<input type="text" name="firma_www" tabindex="-1" autocomplete="off"></label>
+        </div>
+
+        <div>
+          <span class="f-label">Imię</span>
+          <input class="f-input" type="text" name="imie" placeholder="np. Anna Kowalska" required autocomplete="given-name">
+        </div>
+
+        <div>
+          <span class="f-label">Telefon / WhatsApp</span>
+          <div class="f-phone">
+            <span class="cc">🇵🇱 +48</span>
+            <input class="f-input" type="tel" name="tel" placeholder="600 000 000" autocomplete="tel">
+          </div>
+        </div>
+
+        <div>
+          <span class="f-label">E-mail <span class="opt">(opcjonalnie)</span></span>
+          <input class="f-input" type="email" name="email" placeholder="adres@firma.pl" autocomplete="email">
+        </div>
+
+        <div>
+          <span class="f-label">Adres Państwa strony <span class="opt">(opcjonalnie)</span></span>
+          <input class="f-input" type="text" name="strona" placeholder="twojafirma.pl" style="font-family:var(--mono)">
+        </div>
+
+        <div>
+          <span class="f-label">Czego dotyczy sprawa</span>
+          <div class="chips">
+            <input type="radio" name="usluga" id="l_pomiar" value="pomiar" checked><label for="l_pomiar">Sprawdzenie strony</label>
+            <input type="radio" name="usluga" id="l_naprawa" value="naprawa"><label for="l_naprawa">Naprawa strony</label>
+            <input type="radio" name="usluga" id="l_strona" value="strona"><label for="l_strona">Nowa strona</label>
+            <input type="radio" name="usluga" id="l_opieka" value="opieka"><label for="l_opieka">Opieka</label>
+            <input type="radio" name="usluga" id="l_inne" value="inne"><label for="l_inne">Nie wiem jeszcze</label>
+          </div>
+        </div>
+
+        <label class="consent" style="display:flex;gap:.7rem;align-items:flex-start;font-size:.88rem;color:var(--ink-soft)">
+          <input type="checkbox" name="zgoda" value="1" required style="margin-top:.25rem;flex-shrink:0">
+          <span>Zgadzam się na kontakt w tej sprawie. Dane służą wyłącznie do odpowiedzi.</span>
+        </label>
+
+        <div id="leadAlert"></div>
+
+        <button class="btn btn-wide" type="submit">Poproś o kontakt →</button>
+
+        <div class="trust">
+          <span class="tick">✓</span>
+          <span>Bez spamu · Odpowiedź w jeden dzień roboczy · Dane nie trafiają na listy wysyłkowe</span>
+        </div>
+      </form>
+
+    </div>
+  </section>
+
+  <section>
+    <div class="stack-lg">
+      <div class="stack narrow">
+        <div class="eyebrow">Trzy rodzaje pracy</div>
+        <h2>Od sprawdzenia po gotową stronę</h2>
+      </div>
+
+      <div class="grid grid-3">
+        <div class="card">
+          <span class="tag">Pomiar</span>
+          <h3>Pomiar dostępu robotów</h3>
+          <p class="dim small">Czy asystenci AI mają dostęp do Twojej strony i czy
+          znajdują na niej to, o co pyta klient: ceny, terminy, zakres usług.</p>
+          <p class="small"><a href="/cennik/#pomiar">Co obejmuje pomiar →</a></p>
+        </div>
+        <div class="card">
+          <span class="tag">Naprawa</span>
+          <h3>Odblokowanie i uporządkowanie</h3>
+          <p class="dim small">Wpuszczenie robotów, przeniesienie treści do kodu strony,
+          dodanie danych, z których model buduje odpowiedź, i konkretu do zacytowania.</p>
+          <p class="small"><a href="/cennik/#naprawa">Zakres naprawy →</a></p>
+        </div>
+        <div class="card">
+          <span class="tag">Strona od zera</span>
+          <h3>Budowa nowej strony</h3>
+          <p class="dim small">Gdy naprawiać nie ma czego. Domena, hosting, HTTPS
+          i poczta w cenie wdrożenia — od razu czytelna dla AI.</p>
+          <p class="small"><a href="/strony/#co-w-cenie">Cały proces i co w cenie →</a></p>
+        </div>
+        <div class="card">
+          <span class="tag">Opieka</span>
+          <h3>Stała kontrola</h3>
+          <p class="dim small">Comiesięczny pomiar, raport zmian, drobne poprawki
+          treści i kopie zapasowe. Umowa na miesiąc, opcjonalnie.</p>
+          <p class="small"><a href="/strony/#opieka">Co obejmuje opieka →</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <section>
+    <div class="stack-lg">
+      <div class="stack narrow">
+        <div class="eyebrow">Badanie własne</div>
+        <h2>Zbadane 120 śląskich stron</h2>
+        <p class="dim">
+          Dane nie pochodzą z cudzych raportów. Zmierzone zostały strony firmowe
+          z siedemnastu branż w regionie — oto, co z tego wyszło.
+        </p>
+      </div>
+
+      <div class="grid grid-3">
+        <div class="card">
+          <div style="font-size:2.2rem;font-weight:800;letter-spacing:-.04em;line-height:1;color:var(--bad)">23%</div>
+          <p class="dim small">odrzuca roboty AI na poziomie serwera, wydając stronę przeglądarce</p>
+        </div>
+        <div class="card">
+          <div style="font-size:2.2rem;font-weight:800;letter-spacing:-.04em;line-height:1;color:var(--bad)">78%</div>
+          <p class="dim small">nie ma żadnej ceny na stronie głównej — nie ma czego zacytować</p>
+        </div>
+        <div class="card">
+          <div style="font-size:2.2rem;font-weight:800;letter-spacing:-.04em;line-height:1;color:var(--ok)">10<span style="font-size:1rem;color:var(--muted);font-weight:500"> / 120</span></div>
+          <p class="dim small">w pełni gotowych na odczyt przez asystentów AI</p>
+        </div>
+      </div>
+
+      <p class="narrow">
+        Każda branża choruje na coś innego: fotowoltaika i stomatologia mają lukę
+        techniczną, kancelarie prawne — treściową, lecznice weterynaryjne są
+        otwarte, ale nie mają czego pokazać.
+        <a href="/badanie/">Pełne wyniki i metodologia →</a>
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <div class="stack-lg">
+      <div class="stack narrow">
+        <div class="eyebrow">Kto prowadzi projekt</div>
+        <h2>Jeden inżynier przypisany do Państwa firmy</h2>
+        <p class="dim">
+          Od pierwszego pomiaru po comiesięczny raport pracuje z Państwem
+          ta sama osoba. Bez przekazywania sprawy między działami i bez opiekuna
+          klienta, który pyta specjalistę i wraca z odpowiedzią za dwa dni.
+        </p>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="card">
+          <span class="tag">Kwalifikacje</span>
+          <h3>Inżynier AI, nie marketingowiec</h3>
+          <p class="dim small">
+            Projekt prowadzi inżynier budujący systemy oparte na modelach językowych,
+            które pracują w produkcji — z całą warstwą utrzymania: serwer, wdrożenia,
+            monitoring, wycofywanie zmian. Python, Docker, CI/CD, Linux.
+          </p>
+          <p class="dim small">
+            To ma znaczenie przy tej usłudze: problem z widocznością w AI jest
+            techniczny, a nie reklamowy. Rozmawiamy o kodach odpowiedzi serwera
+            i strukturze strony, nie o „budowaniu marki".
+          </p>
+        </div>
+
+        <div class="card">
+          <span class="tag">Ostatnie wdrożenie</span>
+          <h3>Wielojęzyczny serwis medyczny</h3>
+          <p class="dim small">
+            Siedem języków, 35 podstron, jeden szablon. Rozdzielony dostęp dla robotów
+            wyszukiwania i robotów treningowych, dane strukturalne na każdej stronie,
+            mapa serwisu przebudowywana automatycznie.
+          </p>
+          <p class="small dim">
+            Nazwa nie jest podawana — klient nie prosił o publikację. Adres pokazywany
+            jest na rozmowie i wtedy każdy punkt sprawdzany jest razem, na żywo.
+          </p>
+        </div>
+      </div>
+
+      <div class="stack narrow">
+        <p>
+          <b>Co to zmienia w praktyce.</b> Odpowiedź na pytanie techniczne dostają
+          Państwo od razu, a nie po konsultacji wewnętrznej. Osoba, która wykonała
+          pomiar, sama go naprawia — nikt nie tłumaczy sobie nawzajem, co miał
+          na myśli poprzednik. A jeśli pomiar wyjdzie czysto, usłyszą to Państwo
+          wprost: nie ma tu działu, który musi wypełnić plan sprzedaży.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="stack-lg">
+      <div class="stack narrow">
+        <div class="eyebrow">Uczciwie</div>
+        <h2>Czego tu nie ma</h2>
+      </div>
+      <ul class="nos narrow">
+        <li>Pierwszego miejsca w odpowiedzi AI. Nikt nie kontroluje modelu, a kto twierdzi inaczej — sprzedaje wróżenie.</li>
+        <li>Gwarancji terminu pojawienia się w wynikach. Gwarantowane jest usunięcie przeszkód technicznych i udokumentowanie każdego kroku.</li>
+        <li>Faktury, jeśli pomiar wyjdzie czysto — wtedy pada to wprost.</li>
+        <li>Publikacji nazw firm, których audytu nikt nie zamawiał. Ta sama dyskrecja obejmuje Państwa firmę.</li>
+      </ul>
+    </div>
+  </section>
+
+
+</div>
+
+<footer>
+  <div class="wrap">
+
+    <div class="foot-top">
+      <div class="foot-block">
+        <div class="foot-eyebrow">Zasięg działania</div>
+        <div class="foot-name">Katowice &middot; Śląsk</div>
+        <div class="foot-line">Cała Polska — obsługa zdalna, rozmowa przez telefon albo wideo.</div>
+        <span class="foot-tag">Odpowiedź w jeden dzień roboczy</span>
+      </div>
+
+      <div class="foot-block">
+        <div class="foot-eyebrow">Czym się zajmuję</div>
+        <div class="foot-line">Pomiar widoczności strony w ChatGPT, Perplexity i Gemini</div>
+        <div class="foot-line">Naprawa tego, co blokuje roboty AI</div>
+        <div class="foot-line">Budowa stron gotowych pod odczyt przez AI</div>
+        <div class="foot-line">Comiesięczna kontrola i raport</div>
+      </div>
+
+      <div class="foot-block">
+        <div class="foot-eyebrow">Zasady</div>
+        <div class="foot-line">Wynik zbiorczy bezpłatnie. Raport szczegółowy 500 zł — wyjdzie czysto, bez faktury.</div>
+        <div class="foot-line">Wycena naprawy przed pracami, nie w trakcie.</div>
+        <div class="foot-line">Bez obietnic miejsca w odpowiedziach AI.</div>
+        <div class="foot-line">Nazwy firm z pomiarów nie są publikowane.</div>
+      </div>
+    </div>
+
+    <div class="foot-mid">
+      <a class="foot-logo" href="/">visible<em>in</em>ai</a>
+
+      <nav class="foot-nav">
+        <a href="/">Strona główna</a>
+        <a href="/test/">Bezpłatny test</a>
+        <a href="/dlaczego/">Dlaczego AI Cię nie widzi</a>
+        <a href="/badanie/">Badanie 120 stron</a>
+        <a href="/strony/">Strony www</a>
+        <a href="/cennik/">Cennik</a>
+        <a href="/faq/">FAQ</a>
+        <a href="/#konsultacja">Kontakt</a>
+      </nav>
+
+      <div class="foot-social">
+        <a href="mailto:kontakt@visibleinai.pl" aria-label="E-mail" title="E-mail">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4.24-8 4.99-8-4.99V6l8 5 8-5v2.24z"/></svg>
+        </a>
+        </div>
+    </div>
+
+    <div class="foot-bottom">
+      <div class="foot-contacts">
+        <a href="/#konsultacja" data-modal="inne">Formularz kontaktowy</a>
+        <span class="sep">&middot;</span>
+        <a href="mailto:kontakt@visibleinai.pl">kontakt@visibleinai.pl</a>
+      </div>
+      <p>&copy; 2026 Visible in AI &middot; Katowice</p>
+      <p>Metoda i pomiary są jawne celowo — każde zdanie na tej stronie można sprawdzić samodzielnie.</p>
+    </div>
+
+  </div>
+</footer>
+
+<script src="/assets/modal.js?v=3" defer></script>
+</body>
+</html>
