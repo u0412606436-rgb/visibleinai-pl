@@ -355,7 +355,7 @@ try{localStorage.setItem("theme",n);}catch(e){}}
           kto jest wymieniany zamiast Państwa.
         </p>
         <a class="btn" href="/#konsultacja" data-modal="pomiar">Zamów raport szczegółowy</a>
-        <p class="small dim">Wynik zbiorczy bezpłatnie, raport szczegółowy 500 zł. Jeśli i tam wyjdzie czysto — faktura nie jest wystawiana. <a href="/cennik/">Cennik →</a></p>
+        <p class="small dim">Sprawdzenie bezpłatnie: czy ChatGPT wchodzi na stronę, czy widzi tekst, dane firmy i ceny. Raport szczegółowy 500 zł — wszystkie podstrony i pytania klientów w trzech asystentach. <a href="/cennik/">Cennik →</a></p>
       </div>
       <?php endif; ?>
 
@@ -364,12 +364,12 @@ try{localStorage.setItem("theme",n);}catch(e){}}
         <div class="eyebrow">Co dalej</div>
         <h2>Chcą Państwo zobaczyć całość?</h2>
         <p class="narrow">
-          Pełny pomiar obejmuje wszystkie podstrony, potrójną weryfikację dostępu
+          Pełny raport obejmuje wszystkie podstrony, każdy test powtórzony trzy razy
           oraz pytania Państwa klientów zadane w ChatGPT, Perplexity i Gemini —
           z zapisem, kto jest wymieniany zamiast Państwa.
         </p>
         <a class="btn" href="/#konsultacja" data-modal="pomiar">Zamów raport szczegółowy</a>
-        <p class="small dim">Wynik zbiorczy bezpłatnie, raport szczegółowy 500 zł. Jeśli wyjdzie czysto — faktura nie jest wystawiana. <a href="/cennik/">Cennik →</a></p>
+        <p class="small dim">Sprawdzenie bezpłatnie: czy ChatGPT wchodzi na stronę, czy widzi tekst, dane firmy i ceny. Raport szczegółowy 500 zł — wszystkie podstrony i pytania klientów w trzech asystentach. <a href="/cennik/">Cennik →</a></p>
       </div>
       <?php endif; ?>
     </div>
@@ -508,7 +508,8 @@ try{localStorage.setItem("theme",n);}catch(e){}}
 
       <div class="foot-block">
         <div class="foot-eyebrow">Zasady</div>
-        <div class="foot-line">Wynik zbiorczy bezpłatnie. Raport szczegółowy 500 zł — wyjdzie czysto, bez faktury.</div>
+        <div class="foot-line">Sprawdzenie strony bezpłatnie: czy ChatGPT na nią wchodzi, czy widzi tekst, dane firmy i ceny.</div>
+        <div class="foot-line">Raport szczegółowy 500 zł: wszystkie podstrony, każdy test trzy razy, pytania klientów w trzech asystentach.</div>
         <div class="foot-line">Wycena naprawy przed pracami, nie w trakcie.</div>
         <div class="foot-line">Bez obietnic miejsca w odpowiedziach AI.</div>
         <div class="foot-line">Nazwy firm z pomiarów nie są publikowane.</div>

@@ -11,7 +11,7 @@ const FROM  = 'kontakt@visibleinai.pl';
 const LIMIT = 6;
 
 const USLUGI = [
-    'pomiar'  => 'Sprawdzenie strony — wynik zbiorczy bezpłatnie',
+    'pomiar'  => 'Sprawdzenie strony — wynik ogólny bezpłatnie',
     'naprawa' => 'Naprawa istniejącej strony — od 3 000 zł',
     'strona'  => 'Nowa strona od zera — od 4 500 zł',
     'opieka'  => 'Opieka i comiesięczny raport — od 500 zł/mies.',
